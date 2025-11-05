@@ -28,12 +28,37 @@ namespace Core.Specifications
 
 
         public Expression<Func<T, object>>? OrderByDescending { get; private set; }
+
+        public int Skip { get; private set; }
+
+        public int Take { get; private set; }
+
+        public bool IsPaginationEnabled { get; private set; }
+
+        public bool IsDistinct { get; private set; }
+
         protected void AddOrderByDescending(Expression<Func<T, object>> exp)
         {
             this.OrderByDescending = exp;
         }
 
-        
+        protected void ApplyPagination(int skip, int take)
+        {
+            this.IsPaginationEnabled = true;
+            this.Skip = skip;   
+            this.Take = take;
+        }
+
+        public IQueryable<T> ApplyCriteria(IQueryable<T> query)
+        {
+            if (this._criteria != null)
+            {
+                query = query.Where(this._criteria);    
+
+            }
+
+            return query;
+        }
     }
 
 

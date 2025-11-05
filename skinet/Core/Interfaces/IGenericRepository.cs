@@ -21,5 +21,8 @@ namespace Core.Interfaces
         // projection
         Task<IReadOnlyList<TResult>> ListAsync<TResult>(ISpecification<T,TResult> spec);
         Task<TResult> GetEntityWithSpec<TResult>(ISpecification<T,TResult> spec);
+
+
+        Task<int> CountAsync(ISpecification<T> spec);
     }
 }

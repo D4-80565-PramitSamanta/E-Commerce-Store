@@ -22,6 +22,11 @@ namespace Infrastructure.Data
                 query = query.OrderByDescending(specification.OrderByDescending);
             }
 
+            if (specification.IsPaginationEnabled == true)
+            {
+                query = query.Skip(specification.Skip).Take(specification.Take);
+            }
+
             return query;
         }
 
@@ -53,6 +58,11 @@ namespace Infrastructure.Data
             if (specification.IsDistinct)
             {
                 selectQuery = query.Select(specification.Select);
+            }
+
+            if (specification.IsPaginationEnabled == true)
+            {
+                selectQuery = selectQuery.Skip(specification.Skip).Take(specification.Take);
             }
 
             return selectQuery??query.Cast<TResult>();

@@ -83,5 +83,13 @@ namespace Infrastructure.Data
         {
             return SpecificatonEvaluator<T>.GetQuery<T,TResult>(_context.Set<T>().AsQueryable(), specifications);
         }
+
+        public async Task<int> CountAsync(ISpecification<T> spec)
+        {
+            var query = this._context.Set<T>().AsQueryable();
+            query = spec.ApplyCriteria(query);
+            return await query.CountAsync();
+
+        }
     }
 }

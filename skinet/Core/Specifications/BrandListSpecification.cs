@@ -6,7 +6,7 @@ namespace Core.Specifications
     {
         public BrandListSpecification()
         {
-            AddSelect(x => x.Brand);
+            AddSelect(x => x.Brand);    
             ApplyDistinct();
         }
     }

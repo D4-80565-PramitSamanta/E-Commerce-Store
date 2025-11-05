@@ -9,6 +9,12 @@ namespace Core.Interfaces
         Expression<Func<T,object>>? OrderBy { get; }
         Expression<Func<T,object>>? OrderByDescending { get; }
         bool IsDistinct { get; }
+        int Skip { get; }
+        int Take { get; }
+        bool IsPaginationEnabled { get; }
+
+
+        IQueryable<T> ApplyCriteria(IQueryable<T> query);
     }
 
 

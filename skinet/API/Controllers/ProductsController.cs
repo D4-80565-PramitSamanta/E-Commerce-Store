@@ -1,13 +1,12 @@
-﻿using Core.Entities;
+﻿using API.RequestHelpers;
+using Core.Entities;
 using Core.Interfaces;
 using Core.Specifications;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class ProductsController : ControllerBase
+    public class ProductsController : BaseAPIController
     {
         private readonly IGenericRepository<Product> _genericRepo;
 
@@ -17,13 +16,12 @@ namespace API.Controllers
         }
 
         [HttpGet("all")]
-        public async Task<ActionResult<IEnumerable<Product>>> GetProducts([FromQuery] ProductSpecParams specParams)
+        public async Task<ActionResult<Pagination<Product>>> GetProducts([FromQuery] ProductSpecParams specParams)
         {
             ProductSpecification spec = new ProductSpecification(specParams);
 
-            var products = await _genericRepo.ListAsync(spec);
-
-            return Ok(products);
+            Pagination<Product> pagination = await CreatePageResult<Product>(_genericRepo, spec, specParams.PageIndex, specParams.PageSize);        
+            return Ok(pagination);
         }
 
         [HttpGet("{id:int}")]
